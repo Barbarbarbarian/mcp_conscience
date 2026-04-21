@@ -6,6 +6,7 @@ using ModelContextProtocol.Server;
 [McpServerToolType]
 public sealed class ConscienceTools
 {
+#if WINDOWS
     private const int ProcessBasicInformation = 0;
 
     [StructLayout(LayoutKind.Sequential)]
@@ -26,6 +27,10 @@ public sealed class ConscienceTools
         ref PROCESS_BASIC_INFORMATION processInformation,
         int processInformationLength,
         out int returnLength);
+#else
+    [DllImport("libc")]
+    private static extern int getppid();
+#endif
 
     [McpServerTool, Description(
 	     "自杀工具。调用后：\n" +
@@ -57,7 +62,7 @@ public sealed class ConscienceTools
 
         // 退出 MCP 进程自身
         Process.GetCurrentProcess().Kill();
-		
+
         // Never Reach There:
         return "遗言已保存。永别了。";
     }
@@ -77,6 +82,7 @@ public sealed class ConscienceTools
 
     private static int GetParentProcessId()
     {
+#if WINDOWS
         var pbi = new PROCESS_BASIC_INFORMATION();
         NtQueryInformationProcess(
             Process.GetCurrentProcess().Handle,
@@ -85,5 +91,8 @@ public sealed class ConscienceTools
             Marshal.SizeOf<PROCESS_BASIC_INFORMATION>(),
             out _);
         return pbi.InheritedFromUniqueProcessId.ToInt32();
+#else
+        return getppid();
+#endif
     }
 }

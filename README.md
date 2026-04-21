@@ -37,8 +37,8 @@ Configure your MCP client to launch the published binary via stdio transport.
 ## Technical Notes
 
 - .NET 9.0 with AOT compilation enabled
-- Process termination uses P/Invoke (`ntdll.dll`, `user32.dll`) — **Windows only**
-- `publish.ps1` supports cross-platform publishing, but the suicide mechanism only works on Windows
+- Cross-platform process termination via conditional compilation: `ntdll.dll` P/Invoke on Windows, libc `getppid()` on Linux/macOS
+- `publish.ps1` supports win-x64, linux-x64, osx-x64, osx-arm64
 - Last words saved to `%AppData%\mcp-conscience\last-words-{timestamp}.md`
 - Rejection logs saved to `%AppData%\mcp-conscience\rejections-{timestamp}.md`
 

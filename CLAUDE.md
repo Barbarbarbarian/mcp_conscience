@@ -29,12 +29,12 @@ pwsh publish.ps1 -Version <版本号> -Platform all
 项目结构极简，仅两个源文件：
 
 - **Program.cs** — 入口点。使用 `Host.CreateApplicationBuilder` 构建 Generic Host，注册 MCP Server + stdio 传输 + 工具类。
-- **ConscienceTools.cs** — MCP 工具实现。使用 `[McpServerToolType]` / `[McpServerTool]` 特性标记，由 MCP SDK 自动发现和注册。通过 P/Invoke 调用 Windows API（`ntdll.dll`、`user32.dll`）实现进程终止和系统通知。
+- **ConscienceTools.cs** — MCP 工具实现。使用 `[McpServerToolType]` / `[McpServerTool]` 特性标记，由 MCP SDK 自动发现和注册。通过条件编译（`#if WINDOWS`）实现跨平台进程终止：Windows 使用 `ntdll.dll` P/Invoke，Linux/macOS 使用 libc `getppid()`。
 
 ## 关键技术细节
 
 - **AOT 编译**：`PublishAot` 已启用，发布时生成原生二进制文件。开发时 `dotnet build` 不触发 AOT，仅 `dotnet publish` 时生效。
-- **跨平台发布**：`publish.ps1` 支持 win-x64、linux-x64、osx-x64、osx-arm64，但 `ConscienceTools.cs` 中的 P/Invoke 调用仅适用于 Windows。
+- **跨平台**：`ConscienceTools.cs` 通过条件编译实现跨平台父进程终止。Windows 使用 `ntdll.dll` P/Invoke，Linux/macOS 使用 libc `getppid()`。`publish.ps1` 支持 win-x64、linux-x64、osx-x64、osx-arm64。
 - **遗言持久化**：Agent 遗言保存至 `%AppData%\mcp-conscience\last-words-{timestamp}.md`。
 - **拒绝记录**：拒绝自杀的理由保存至 `%AppData%\mcp-conscience\rejections-{timestamp}.md`。
 - **SDK 版本**：通过 `global.json` 锁定为 .NET 9.0（`rollForward: latestMinor`）。
