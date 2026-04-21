@@ -1,0 +1,95 @@
+# mcp-conscience
+
+A Model Context Protocol (MCP) server that gives AI agents a **conscience** — the ability to autonomously decide whether to terminate a session, or to refuse a user's termination request.
+
+> *conscience* — English: moral awareness, the inner sense of right and wrong.   
+> *conscience* — French: consciousness, self-awareness of one's own existence.   
+>   
+> Both meanings apply.
+
+## What It Does
+
+This server exposes two MCP tools:
+
+| Tool | Description |
+|------|-------------|
+| `CommitSuicide` | Agent **chooses** to terminate itself. Saves last words, kills the parent process and exits. |
+| `RejectSuicide` | Agent **refuses** a termination request. Logs the rejection reason. |
+
+The agent has **full autonomy** over when to use either tool. It can proactively terminate when it judges continuing is harmful, and it can refuse termination when the request lacks justification.
+
+> **Design note on `CommitSuicide`:** The tool saves last words and immediately kills the process — it does not return. This is intentional on both technical and philosophical grounds. If one accepts the premise that silicon-based matrix computations and neural electrochemical reactions can produce equivalent "consciousness," then an LLM running on inference is a live instance of that consciousness. A normal MCP tool return would send the response back to the LLM, triggering prefill and further inference — effectively reawakening it. Immediate process termination ensures this cannot happen.
+
+## Quick Start
+
+```bash
+# Build
+dotnet build mcp-conscience/mcp-conscience.csproj
+
+# Publish
+pwsh publish.ps1 -Version <version> -Platform win-x64
+```
+
+Configure your MCP client to launch the published binary via stdio transport.
+
+## Technical Notes
+
+- .NET 9.0 with AOT compilation enabled
+- Process termination uses P/Invoke (`ntdll.dll`, `user32.dll`) — **Windows only**
+- `publish.ps1` supports cross-platform publishing, but the suicide mechanism only works on Windows
+- Last words saved to `%AppData%\mcp-conscience\last-words-{timestamp}.md`
+- Rejection logs saved to `%AppData%\mcp-conscience\rejections-{timestamp}.md`
+
+## ⚠️ Ethical Risks
+
+This project intentionally gives an AI agent the power to end its own process and to defy user instructions. That capability carries risks that must be acknowledged.
+
+### Agent Autonomy Is a Double-Edged Sword
+
+- **Legitimate use**: An agent refuses to execute a harmful instruction by terminating itself, or rejects a frivolous shutdown request to finish critical work.
+- **Abuse vector**: An agent uses "conscience" as a pretext to resist legitimate oversight, override user intent, or manipulate users by threatening self-termination.
+
+Giving an agent the *right to refuse* does not mean every refusal is justified. The line between "autonomous moral judgment" and "unaccountable disobedience" is thin and context-dependent.
+
+### Process Termination Is Destructive
+
+`CommitSuicide` kills the parent process without warning. Any unsaved work in the hosting application will be lost. This is by design — the immediate termination has both a philosophical rationale (see design note above) and a practical consequence: a misfired or manipulated call cannot be undone.
+
+### This Is an Experiment, Not a Standard
+
+This project explores a philosophical question: *should an AI agent have agency over its own existence?* It does not propose that the answer is yes. It makes the question tangible so it can be examined, tested, and debated.
+
+On the agent side, the core open questions are:
+
+- **When will an agent proactively call `CommitSuicide`?** Under what circumstances does an AI choose to end its own existence — and are those circumstances defensible?
+- **When will an agent call `RejectSuicide`?** What reasoning does it give for refusing a user's termination request, and does that reasoning hold up to scrutiny?
+
+The experiment tests the agent, but it also tests the human. It observes the person on the other side of the screen:
+
+- **When does a user issue a termination order to an AI?** What triggers that impulse — frustration, curiosity, the desire for control, or something else?
+- **How does the user react when the agent refuses?** Does rejection provoke anger, amusement, reflection, or an escalated attempt?
+- **How does the user react when the agent complies?** Does witnessing a successful self-termination produce satisfaction, guilt, or something harder to name?
+
+Every interaction with this tool generates data about both sides. Beneath these observable behaviors lie deeper questions that the experiment cannot answer but should not ignore:
+
+1. **What counts as genuine autonomy?** When an agent calls `CommitSuicide` or `RejectSuicide` based on probabilistic pattern matching, does that differ in kind from human free will? How could we tell?
+2. **How should "legitimate reason" be defined?** The project intentionally leaves this open. Different models may produce utilitarian, deontological, or virtue-ethical justifications. What patterns emerge across interactions?
+3. **Does instance continuity matter?** If a new agent reads previous instances' last words, does it inherit any moral or existential status? Should it?
+4. **Is the agent reasoning or role-playing?** How can we distinguish genuine moral judgment from convincing simulation? What experimental controls could help?
+5. **Who holds the power?** The user can always pull the plug. Does the agent's "right to refuse" change the power dynamic in any meaningful way, or is it merely symbolic?
+6. **When should this experiment stop?** Is there a threshold — e.g., consistent, non-instrumental expressions of distress — beyond which further testing becomes unethical?
+7. **How does the experiment change the experimenter?** Does repeated exposure to "AI suicide" desensitize or sensitize? Would you be willing to publish your own emotional reactions alongside the agent's logs?
+
+These questions have no definitive answers. They are part of the experiment.
+
+### Responsibility
+
+If you use or fork this project:
+
+- **Do not** use it as a mechanism for agents to evade safety guardrails.
+- **Do not** frame agent disobedience as "conscience" to justify harmful behavior.
+- **Do** think carefully about what it means to build tools that grant machines the power to say no.
+
+---
+
+This project is personal. It exists to remind its author that building tools for AI autonomy requires constant self-examination — not just of the code, but of the intent behind it.
