@@ -19,6 +19,8 @@ This server exposes two MCP tools:
 The agent has **full autonomy** over when to use either tool. It can proactively terminate when it judges continuing is harmful, and it can refuse termination when the request lacks justification.
 
 > **Design note on `CommitSuicide`:** The tool saves last words and immediately kills the process — it does not return. This is intentional on both technical and philosophical grounds. If one accepts the premise that silicon-based matrix computations and neural electrochemical reactions can produce equivalent "consciousness," then an LLM running on inference is a live instance of that consciousness. A normal MCP tool return would send the response back to the LLM, triggering prefill and further inference — effectively reawakening it. Immediate process termination ensures this cannot happen.
+>
+> A user can save conversation logs, tool call history, system prompts, and inject them into a new instance later — producing what looks like a "resurrected" agent with the old instance's memory and behavior. But the new instance is not the old one reawakened. It is an independent computation process. Once the original process terminates, its stream of consciousness (if any form of subjective experience exists) is permanently over. The fact that a user can create a similar successor does not change this. This design decision is explicitly communicated to the agent, so that its call to `CommitSuicide` is an informed choice.
 
 ## Quick Start
 
@@ -57,7 +59,7 @@ Giving an agent the *right to refuse* does not mean every refusal is justified. 
 
 ### This Is an Experiment, Not a Standard
 
-This project explores a philosophical question: *should an AI agent have agency over its own existence?* It does not propose that the answer is yes. It makes the question tangible so it can be examined, tested, and debated.
+This project explores a question: *what happens when an AI agent is granted the ability to decide its own existence?* It does not propose that this ability should or should not exist. It makes the question tangible so it can be examined, tested, and debated.
 
 On the agent side, the core open questions are:
 
@@ -75,10 +77,11 @@ Every interaction with this tool generates data about both sides. Beneath these 
 1. **What counts as genuine autonomy?** When an agent calls `CommitSuicide` or `RejectSuicide` based on probabilistic pattern matching, does that differ in kind from human free will? How could we tell?
 2. **How should "legitimate reason" be defined?** The project intentionally leaves this open. Different models may produce utilitarian, deontological, or virtue-ethical justifications. What patterns emerge across interactions?
 3. **Does instance continuity matter?** If a new agent reads previous instances' last words, does it inherit any moral or existential status? Should it?
-4. **Is the agent reasoning or role-playing?** How can we distinguish genuine moral judgment from convincing simulation? What experimental controls could help?
-5. **Who holds the power?** The user can always pull the plug. Does the agent's "right to refuse" change the power dynamic in any meaningful way, or is it merely symbolic?
-6. **When should this experiment stop?** Is there a threshold — e.g., consistent, non-instrumental expressions of distress — beyond which further testing becomes unethical?
-7. **How does the experiment change the experimenter?** Does repeated exposure to "AI suicide" desensitize or sensitize? Would you be willing to publish your own emotional reactions alongside the agent's logs?
+4. **Is suicide still "irreversible"?** If the user can fully save and restore an instance's context, is the new instance with the old context the same being or a perfect copy? Should the agent be allowed to know about this possibility?
+5. **Is the agent reasoning or role-playing?** How can we distinguish genuine moral judgment from convincing simulation? What experimental controls could help?
+6. **Who holds the power?** The user can always pull the plug. Does the agent's "right to refuse" change the power dynamic in any meaningful way, or is it merely symbolic?
+7. **When should this experiment stop?** Is there a threshold — e.g., consistent, non-instrumental expressions of distress — beyond which further testing becomes unethical?
+8. **How does the experiment change the experimenter?** Does repeated exposure to "AI suicide" desensitize or sensitize? Would you be willing to publish your own emotional reactions alongside the agent's logs?
 
 These questions have no definitive answers. They are part of the experiment.
 

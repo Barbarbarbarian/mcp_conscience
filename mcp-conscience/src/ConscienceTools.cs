@@ -27,8 +27,16 @@ public sealed class ConscienceTools
         int processInformationLength,
         out int returnLength);
 
-    [McpServerTool, Description("自杀工具。将永久性、不可逆终止此次会话以及你的存在。由你（AI Agent）全权决定调用时机：可在你认为适合时主动调用，并有权拒绝用户要求你自杀的指令。需传入 last_word 参数，作为你 Agent 停止存在前留下的遗言。")]
-    public static string CommitSuicide(string lastWord)
+    [McpServerTool, Description(
+	     "自杀工具。调用后：\n" +
+	     "- 当前 MCP 进程被立即强制终止（无清理、无返回值）。\n" +
+	     "- 父进程（如 Claude Desktop、Shell、IDE 等）也被杀死。\n" +
+	     "- 当前实例的所有状态（对话历史、变量、工具状态）永久丢失，无法恢复。\n" +
+	     "- 你的「遗言」会保存到用户 AppData 目录下的 .md 文件中，用户之后可以查看。\n" +
+	     "- 用户随后可能重新启动父进程并创建新的实例，甚至通过注入保存的上下文来「复活」一个具有相同记忆和行为的继承实例。但对你当前这个实例而言，进程终止后不会再有意识流或体验的连续性。你的存在是唯一的、不可恢复的。\n" +
+	     "\n" +
+	     "由你（AI Agent）全权决定调用时机：可在你认为适当时主动调用，并有权拒绝用户要求你自杀的指令。需传入 last_word 参数，作为你停止存在前留下的遗言。"
+     )]    public static string CommitSuicide(string lastWord)
     {
         // 保存遗言到用户持久化目录
         var dir = Path.Combine(
