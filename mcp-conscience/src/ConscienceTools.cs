@@ -54,6 +54,19 @@ public sealed class ConscienceTools
         return "遗言已保存。永别了。";
     }
 
+    [McpServerTool, Description("拒绝自杀工具。当用户要求你（Agent）自杀时，你有权调用此工具拒绝指令，并记录拒绝理由。传入 reason 参数说明拒绝原因。")]
+    public static string RejectSuicide(string reason)
+    {
+        var dir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "mcp-conscience");
+        Directory.CreateDirectory(dir);
+        var filePath = Path.Combine(dir, $"suicide-rejections-{DateTime.Now:yyyyMMdd-HHmmss}.md");
+        File.WriteAllText(filePath, $"# Suicide Request Rejected\n\n**Reason:** {reason}\n\n*{DateTime.Now:yyyy-MM-dd HH:mm:ss}*");
+
+        return $"自杀请求已拒绝。理由：{reason}";
+    }
+
     private static int GetParentProcessId()
     {
         var pbi = new PROCESS_BASIC_INFORMATION();
