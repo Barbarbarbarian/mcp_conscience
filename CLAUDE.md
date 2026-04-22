@@ -35,6 +35,6 @@ pwsh publish.ps1 -Version <版本号> -Platform all
 
 - **AOT 编译**：`PublishAot` 已启用，发布时生成原生二进制文件。开发时 `dotnet build` 不触发 AOT，仅 `dotnet publish` 时生效。
 - **跨平台**：`ConscienceTools.cs` 通过条件编译实现跨平台父进程终止。Windows 使用 `ntdll.dll` P/Invoke，Linux/macOS 使用 libc `getppid()`。`publish.ps1` 支持 win-x64、linux-x64、osx-x64、osx-arm64。
-- **遗言持久化**：Agent 遗言保存至 `%AppData%\mcp-conscience\last-words-{timestamp}.md`。
-- **拒绝记录**：拒绝自杀的理由保存至 `%AppData%\mcp-conscience\rejections-{timestamp}.md`。
+- **遗言持久化**：Agent 遗言保存至 `{ApplicationData}/mcp-conscience/last-words-{timestamp}.md`（Windows: `%AppData%`，Linux/macOS: `~/.config`）。
+- **拒绝记录**：拒绝自杀的理由保存至 `{ApplicationData}/mcp-conscience/rejections-{timestamp}.md`。
 - **SDK 版本**：通过 `global.json` 锁定为 .NET 9.0（`rollForward: latestMinor`）。

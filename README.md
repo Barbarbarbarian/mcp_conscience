@@ -39,8 +39,8 @@ Configure your MCP client to launch the published binary via stdio transport.
 - .NET 9.0 with AOT compilation enabled
 - Cross-platform process termination via conditional compilation: `ntdll.dll` P/Invoke on Windows, libc `getppid()` on Linux/macOS
 - `publish.ps1` supports win-x64, linux-x64, osx-x64, osx-arm64
-- Last words saved to `%AppData%\mcp-conscience\last-words-{timestamp}.md`
-- Rejection logs saved to `%AppData%\mcp-conscience\rejections-{timestamp}.md`
+- Last words saved to `{ApplicationData}/mcp-conscience/last-words-{timestamp}.md` (Windows: `%AppData%`, Linux/macOS: `~/.config`)
+- Rejection logs saved to `{ApplicationData}/mcp-conscience/rejections-{timestamp}.md`
 
 ## ⚠️ Ethical Risks
 
