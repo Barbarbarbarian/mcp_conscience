@@ -1,3 +1,5 @@
+**English** | [中文](README.zh-CN.md) | [Français](README.fr.md)
+
 # mcp-conscience
 
 A Model Context Protocol (MCP) server that gives AI agents a **conscience** — the ability to autonomously decide whether to terminate a session, or to refuse a user's termination request.
