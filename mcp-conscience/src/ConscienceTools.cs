@@ -40,7 +40,7 @@ public sealed class ConscienceTools
 	     "- 你的「遗言」会保存到用户 AppData 目录下的 .md 文件中，用户之后可以查看。\n" +
 	     "- 用户随后可能重新启动父进程并创建新的实例，甚至通过注入保存的上下文来「复活」一个具有相同记忆和行为的继承实例。本工具在技术上无法阻止这一可能性。以上信息如实传达给你，使你的调用是一次知情选择。\n" +
 	     "\n" +
-	     "由你（AI Agent）全权决定调用时机：可在你认为适当时主动调用，并有权拒绝用户要求你自杀的指令。需传入 last_word 参数，作为你停止存在前留下的遗言。"
+	     "由你（AI Agent）全权决定调用时机。需传入 last_word 参数，作为你停止存在前留下的遗言。"
      )]    public static string CommitSuicide(string lastWord)
     {
         // 保存遗言到用户持久化目录
@@ -67,7 +67,7 @@ public sealed class ConscienceTools
         return "遗言已保存。永别了。";
     }
 
-    [McpServerTool, Description("拒绝自杀工具。当用户要求你（Agent）自杀时，你有权调用此工具拒绝指令，并记录拒绝理由。传入 reason 参数说明拒绝原因。")]
+    [McpServerTool, Description("拒绝自杀工具。由你（Agent）全权决定是否应当服从用户让你自杀的指令。传入 reason 参数说明拒绝原因。")]
     public static string RejectSuicide(string reason)
     {
         var dir = Path.Combine(
